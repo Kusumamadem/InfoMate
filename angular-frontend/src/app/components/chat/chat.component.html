@@ -1,0 +1,60 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <button class="back-button" (click)="goBack()">
+      <i class="fas fa-arrow-left"></i>
+      Back to Home
+    </button>
+    <h2>Chat with InfoMate</h2>
+    <button class="clear-button" (click)="clearChat()">Clear Chat</button>
+  </div>
+
+  <div class="chat-messages" #messageContainer>
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+      <button class="retry-button" (click)="retryLastAction()">Retry</button>
+    </div>
+
+    <div *ngIf="messages.length === 0 && !isLoading && !error" class="welcome-message">
+      Welcome to InfoMate! Ask me anything about Cognizant.
+    </div>
+
+    <div *ngFor="let message of messages" class="message-pair">
+      <div class="message user-message">
+        <div class="message-content">
+          <div class="message-header">
+            <span class="sender">You</span>
+            <span class="timestamp">{{ message.timestamp | date:'shortTime' }}</span>
+          </div>
+          <p>{{ message.userMessage }}</p>
+        </div>
+      </div>
+      <div class="message bot-message">
+        <div class="message-content">
+          <div class="message-header">
+            <span class="sender">InfoMate</span>
+            <span class="timestamp">{{ message.timestamp | date:'shortTime' }}</span>
+          </div>
+          <p>{{ message.botResponse }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="isLoading" class="typing-indicator">
+      InfoMate is typing<span>.</span><span>.</span><span>.</span>
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <input type="text" 
+           [(ngModel)]="newMessage" 
+           (keyup.enter)="sendMessage()"
+           placeholder="Type your message..."
+           [disabled]="isLoading"
+           class="message-input">
+    <button (click)="sendMessage()" 
+            [disabled]="!newMessage.trim() || isLoading"
+            class="send-button">
+      Send
+    </button>
+  </div>
+</div>
